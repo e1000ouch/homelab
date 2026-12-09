@@ -1,0 +1,95 @@
+# ============================================================
+# Ce dépôt ne doit JAMAIS contenir de secrets ni de mots de passe.
+# ============================================================
+
+# --- Variables d'environnement et secrets ---
+.env
+.env.*
+!.env.example
+*.secret
+*secret*.txt
+secrets/
+credentials*
+*.credentials
+passwords*
+*.kdbx
+
+# --- Clés, certificats, VPN ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.jks
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.ppk
+wg*.conf
+*.ovpn
+
+# --- Terraform ---
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# --- Ansible ---
+*.retry
+vault-password*
+.vault_pass*
+**/group_vars/**/vault*
+**/host_vars/**/vault*
+
+# --- Images de VM et disques ---
+*.iso
+*.img
+*.qcow2
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.vmx
+*.vmsn
+*.vmem
+*.nvram
+*.sav
+.vagrant/
+*.box
+
+# --- Sauvegardes de configuration (peuvent contenir des hashs ou clés) ---
+config-*.xml
+*.bak
+
+# --- Captures réseau et journaux bruts ---
+*.pcap
+*.pcapng
+*.evtx
+*.log
+
+# --- Python / notebooks ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Systèmes et éditeurs ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
