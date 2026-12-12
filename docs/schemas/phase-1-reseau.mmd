@@ -1,0 +1,37 @@
+flowchart TB
+    INTERNET(("Internet"))
+    BOX["Box Internet<br/>réseau de la maison"]
+    PC["PC Windows (hôte VMware)<br/>+ client WireGuard"]
+    NAT["VMnet8 · NAT VMware<br/>WAN du lab"]
+
+    INTERNET --- BOX --- PC
+    PC --- NAT
+
+    subgraph LAB["Réseaux internes VMware (host-only, sans DHCP VMware)"]
+        direction TB
+        FW{{"OPNsense<br/>pare-feu / routeur<br/>DHCP · DNS · WireGuard"}}
+
+        subgraph MGMT["MGMT · VMnet19 · 10.10.99.0/24"]
+            HOSTADP["Carte virtuelle de l'hôte<br/>10.10.99.10 (temporaire)"]
+        end
+        subgraph LAN["LAN postes · VMnet10 · 10.10.10.0/24"]
+            CLI["vide en phase 1<br/>(clients Windows en phase 2)"]
+        end
+        subgraph SRV["SERVEURS · VMnet11 · 10.10.20.0/24"]
+            SRVF["vide en phase 1<br/>(DC AD en phase 2, Wazuh en phase 3)"]
+        end
+        subgraph DMZ["DMZ · VMnet12 · 10.10.30.0/24"]
+            DEB["Debian 13 durci<br/>nginx · 10.10.30.10"]
+        end
+        subgraph ATK["ATTAQUE · VMnet13 · 10.10.66.0/24"]
+            KALI["Kali Linux<br/>10.10.66.x (DHCP)"]
+        end
+    end
+
+    NAT --- FW
+    FW --- MGMT
+    FW --- LAN
+    FW --- SRV
+    FW --- DMZ
+    FW --- ATK
+    PC -.->|"tunnel WireGuard<br/>10.10.200.0/24 · UDP 51820"| FW
